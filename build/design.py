@@ -15,7 +15,10 @@ middle of the button gradient >= 4.5:1.
 """
 
 DEFAULT_PALETTE = "ember"
-DEFAULT_LOGO = "monogram"
+DEFAULT_LOGO = "seal"
+# Chosen by the client 02/12/2026. Locked: previews carry only this mark too (no logo
+# picker, no remembered override). The other concepts stay in brand.MARKS as the archive.
+LOGO_LOCKED = True
 
 # The motion and atmosphere budget. v2 had everything on; the client asked for a
 # calmer first site, so most of it is off. Each switch removes the effect's markup

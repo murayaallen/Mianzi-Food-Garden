@@ -55,6 +55,8 @@ Everything else in `site/` is generated — edit the generator, not the output.
   "inside the grounds", "almond" (tree species not confirmed).
 - **CSP allows the one inline script by hash**, not `unsafe-inline`. `build.py`
   stamps the hash into `.htaccess`; `serve.mjs` reads the policy from that file.
+- **Logo: Garden Seal, chosen and locked 02/12/2026** (`design.DEFAULT_LOGO`, `LOGO_LOCKED`).
+  Previews and releases carry only the seal. Do not reopen the concept round.
 - **Logo concepts** (`build/brand.py`): Bamboo M (default) · Lantern · Grove · Seal.
   Marks carry role classes (culm/leaf/ember/hole), never colours; CSS colours them
   per palette and context through `--mk-c/-l/-e/-h`. A client logo replaces them in

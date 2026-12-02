@@ -45,7 +45,7 @@ SHORT = "Mianzi"
 TAGLINE = "Food garden · Grill · Bar"
 
 DOMAIN = Pending("mianzifoodgarden.co.ke", "Domain name for the site")
-LOGO = Pending("provisional bamboo mark", "Logo file, if the business has one")
+LOGO = "Garden Seal"   # chosen from the /brand concepts, 02/12/2026 (design.DEFAULT_LOGO)
 
 # ---------------------------------------------------------------------------
 # Contact

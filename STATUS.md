@@ -12,6 +12,16 @@ itself (`maps.google.com/?cid=…`); JSON-LD gains address region, geo and `hasM
 `verify()` fails if GEO drifts outside the plus-code cell. Still owed: the directions
 sentence (road, turn-off, landmark).
 
+## Logo locked: Garden Seal (02/12/2026)
+
+`design.DEFAULT_LOGO = "seal"`, `LOGO_LOCKED = True`: previews now carry only the seal
+(no logo picker, no remembered override; `/brand` shows the chosen mark, palettes still
+switchable). Favicons, app icons and the share card re-rendered from it. `facts.LOGO`
+confirmed. The other ten concepts stay in `brand.MARKS` as the archive.
+
+**Phone number received but not entered:** "+25425967235" has 8 digits after +254;
+a Kenyan number has 9. Awaiting the corrected number.
+
 ## Mobile pass and staging on GitHub Pages (02/12/2026)
 
 - **`build/mobile.cjs`** audits every page at 320, 360, 390, 414, 768 and 844×390
@@ -105,7 +115,7 @@ Culm Ring, Garden Arch, Monogram Seal). Review sheet:
 - `build/build.py --dry-release` — release output carries one mark, no Design panel, no stored-choice override; inline-script hash matches the CSP.
 
 ## Decide with the client
-1. **Logo** — Bamboo M is the default; 10 complete alternatives on `/brand`.
+1. ~~**Logo**~~ — **Garden Seal chosen and locked 02/12/2026** (`design.LOGO_LOCKED`).
 2. **Palette** — Bamboo & Ember is the default; three complete alternatives on `/brand`.
 Set both in `build/design.py` (`DEFAULT_LOGO`, `DEFAULT_PALETTE`), then `python build/media.py --force` (icons, share card) and `python build/build.py`.
 

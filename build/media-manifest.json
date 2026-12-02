@@ -10,7 +10,8 @@
    "avg": "#414b20",
    "alt": "Tables and chairs on a sunlit lawn under wide shade trees, with the bamboo fence behind",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "day-lawn-tall": {
    "w": 1200,
@@ -22,7 +23,8 @@
    "avg": "#4c592c",
    "alt": "A spreading shade tree over a table set out on the lawn",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "day-sky": {
    "w": 1600,
@@ -34,7 +36,8 @@
    "avg": "#404432",
    "alt": "Shade trees against a bright sky above the garden tables",
    "tag": "day",
-   "pos": "50% 70%"
+   "pos": "50% 70%",
+   "backdrop": false
   },
   "day-garden": {
    "w": 1600,
@@ -46,7 +49,8 @@
    "avg": "#4d5f2c",
    "alt": "A bamboo lantern post and garden tables on the green lawn",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "day-tables": {
    "w": 1600,
@@ -58,7 +62,8 @@
    "avg": "#4e5d2e",
    "alt": "A garden table under a tree, with the bamboo fence and kitchen in the distance",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "day-kitchen": {
    "w": 1600,
@@ -70,7 +75,8 @@
    "avg": "#4d542e",
    "alt": "The bamboo-walled kitchen and bar under a blue roof, seen through the trees",
    "tag": "day",
-   "pos": "70% 50%"
+   "pos": "70% 50%",
+   "backdrop": false
   },
   "day-trees-tall": {
    "w": 1200,
@@ -82,7 +88,8 @@
    "avg": "#4b582b",
    "alt": "Shade trees and a table on the lawn beside a bamboo lantern post",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "day-path-tall": {
    "w": 1200,
@@ -94,7 +101,8 @@
    "avg": "#485828",
    "alt": "Bamboo lantern posts across the lawn leading to the kitchen",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "parking": {
    "w": 1600,
@@ -106,7 +114,8 @@
    "avg": "#706963",
    "alt": "Cars parked under the trees in the gravel car park",
    "tag": "day",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-firepit": {
    "w": 1280,
@@ -131,7 +140,8 @@
    "avg": "#504e45",
    "alt": "A game of pool under the bamboo canopy at night",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-red-tree": {
    "w": 1600,
@@ -143,7 +153,8 @@
    "avg": "#4c2f20",
    "alt": "A tree traced in red light above tables on the night lawn",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-blue-tree": {
    "w": 1600,
@@ -155,7 +166,8 @@
    "avg": "#262c61",
    "alt": "Blue light traced along the branches of a tree over the tables",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-lanterns": {
    "w": 1600,
@@ -167,7 +179,8 @@
    "avg": "#2c2913",
    "alt": "Bamboo lantern posts glowing red and white across the lawn",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-violet": {
    "w": 1600,
@@ -179,7 +192,8 @@
    "avg": "#3e2f34",
    "alt": "Friends gathered round a fire under violet tree lights",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-circle": {
    "w": 1600,
@@ -191,7 +205,8 @@
    "avg": "#3c3360",
    "alt": "Guests round a fire pit under the trees at night",
    "tag": "night",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "night-match": {
    "w": 1600,
@@ -203,7 +218,8 @@
    "avg": "#1e1c11",
    "alt": "Guests watching football on a screen beside the fire pit",
    "tag": "night",
-   "pos": "60% 60%"
+   "pos": "60% 60%",
+   "backdrop": false
   },
   "event-day": {
    "w": 1600,
@@ -215,7 +231,8 @@
    "avg": "#52543c",
    "alt": "A daytime gathering seated under the trees, with camera and sound kit set up",
    "tag": "events",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "event-sound-tall": {
    "w": 1200,
@@ -227,7 +244,8 @@
    "avg": "#54593c",
    "alt": "A sound desk set up on the lawn for a daytime event",
    "tag": "events",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "event-night": {
    "w": 1600,
@@ -252,7 +270,8 @@
    "avg": "#57553c",
    "alt": "A panel discussion being filmed on the lawn under the trees",
    "tag": "events",
-   "pos": "50% 50%"
+   "pos": "50% 50%",
+   "backdrop": false
   },
   "food-choma-goat": {
    "w": 1920,
@@ -455,6 +474,6 @@
   "h": 478,
   "mp4": "video/garden-walk.mp4",
   "poster": "img/garden-walk.webp",
-  "kb": 1866
+  "kb": 1857
  }
 }

@@ -56,7 +56,10 @@ esc = html.escape
 _DAYPART = ("var m;try{m=sessionStorage.getItem('mianzi-daypart')}catch(e){}"
             "if(m!=='day'&&m!=='night'){var t=new Date(),h=t.getHours()+t.getMinutes()/60;m=(h>=18.5||h<6)?'night':'day'}"
             "d.setAttribute('data-daypart',m);")
-_CHOICE = ("try{var p=localStorage.getItem('mz-palette'),l=localStorage.getItem('mz-logo');"
+LOGO_FIXED = RELEASE or D.LOGO_LOCKED
+_CHOICE = ("try{var p=localStorage.getItem('mz-palette');if(p)d.setAttribute('data-palette',p)}catch(e){}"
+           if LOGO_FIXED else
+           "try{var p=localStorage.getItem('mz-palette'),l=localStorage.getItem('mz-logo');"
            "if(p)d.setAttribute('data-palette',p);if(l)d.setAttribute('data-logo',l)}catch(e){}")
 INLINE_SCRIPT = ("(function(d){d.className=d.className.replace('no-js','js');" + _DAYPART
                  + ("" if RELEASE else _CHOICE) + "})(document.documentElement)")
@@ -276,7 +279,7 @@ def latin_face(family, italic=False):
 FRAUNCES_LATIN = latin_face("Fraunces")
 FRAUNCES_PATH = os.path.join(SITE, "fonts", FRAUNCES_LATIN)
 WORDMARK = brand.wordmark_ref(FRAUNCES_PATH)
-SPRITE_MARKS = [D.DEFAULT_LOGO] if RELEASE else list(brand.MARKS)
+SPRITE_MARKS = [D.DEFAULT_LOGO] if LOGO_FIXED else list(brand.MARKS)
 SPRITE = brand.sprite(SPRITE_MARKS, FRAUNCES_PATH)
 
 
@@ -285,7 +288,7 @@ def mark(name=None):
     so the Design panel can swap them live; a release carries only the chosen one."""
     if name:
         return brand.mark_ref(name)
-    if RELEASE:
+    if LOGO_FIXED:
         return brand.mark_ref(D.DEFAULT_LOGO)
     return '<span class="mk-set">' + "".join(brand.mark_ref(n) for n in brand.MARKS) + "</span>"
 
@@ -405,7 +408,7 @@ def design_panel():
   <button type="button" class="dp-toggle" aria-expanded="false" aria-controls="dp-body"><span class="pp-dot"></span><span class="dp-long">Preview · Design options</span><span class="dp-short">Design</span></button>
   <div class="dp-body" id="dp-body" hidden>
     <section><h3>Palette</h3><div class="dp-pals">{pals}</div></section>
-    <section><h3>Logo</h3><div class="dp-logos">{logos}</div></section>
+    {"" if LOGO_FIXED else f'<section><h3>Logo</h3><div class="dp-logos">{logos}</div></section>'}
     <section class="dp-pending">
       <div class="dp-row"><h3>{len(F.pending_items())} details to confirm</h3>
         <label class="dp-switch"><input type="checkbox" data-show-pending> Highlight</label></div>
@@ -1197,11 +1200,13 @@ def page_brand():
     h = head("brand", f"Brand sheet · {F.NAME}", "Logo, wordmark, colour and type for Mianzi Food Garden.")
     h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical"', 1)
     out = [h, header("brand"), '<main id="main">']
-    marks_shown = list(brand.MARKS) if not RELEASE else [D.DEFAULT_LOGO]
+    marks_shown = list(brand.MARKS) if not LOGO_FIXED else [D.DEFAULT_LOGO]
     pals_shown = list(D.PALETTES) if not RELEASE else [D.DEFAULT_PALETTE]
-    intro = (f"{len(brand.MARKS)} logo concepts and {len(D.PALETTES)} complete palettes. Pick one of each with the buttons; the whole site "
-             "switches with you, and the choice is remembered on this device." if not RELEASE else
-             "The identity in use: mark, wordmark, colour and type.")
+    intro = ("The identity in use: mark, wordmark, colour and type." if RELEASE else
+             f"The Garden Seal is the chosen mark. {len(D.PALETTES)} complete palettes remain to choose from: pick one "
+             "with the buttons and the whole site switches with you." if LOGO_FIXED else
+             f"{len(brand.MARKS)} logo concepts and {len(D.PALETTES)} complete palettes. Pick one of each with the buttons; the whole site "
+             "switches with you, and the choice is remembered on this device.")
     out.append(f"""<section class="page-hero page-hero-art theme-night" data-hero>
   <div class="page-hero-media hero-art hero-art-ember" aria-hidden="true"><span class="hero-art-dots"></span></div>
   <div class="container page-hero-inner">
@@ -1214,7 +1219,7 @@ def page_brand():
     cards = []
     for k in marks_shown:
         m = brand.MARKS[k]
-        use = (f'<button type="button" class="btn btn-dark btn-sm" data-set-logo="{k}">Use this mark</button>' if not RELEASE else "")
+        use = (f'<button type="button" class="btn btn-dark btn-sm" data-set-logo="{k}">Use this mark</button>' if not LOGO_FIXED else "")
         cards.append(f"""
       <article class="bs-mark" data-mark-card="{k}" data-reveal>
         <div class="bs-stage"><div class="bs-dark on-dark">{mark(k)}</div><div class="bs-light">{mark(k)}</div></div>
@@ -1225,7 +1230,7 @@ def page_brand():
     out.append(f"""
 <section class="section theme-day">
   <div class="container">
-    {section_head("The mark", f"{len(brand.MARKS)} ways to say <em>Mianzi.</em>" if not RELEASE else "The <em>mark.</em>",
+    {section_head("The mark", f"{len(brand.MARKS)} ways to say <em>Mianzi.</em>" if not LOGO_FIXED else "The <em>mark.</em>",
                   "Each concept shown on night and on cream, in the full lockup, and at app-icon and favicon size.")}
     <div class="bs-marks">{''.join(cards)}</div>
   </div>
