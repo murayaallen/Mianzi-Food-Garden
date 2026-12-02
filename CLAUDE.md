@@ -29,7 +29,7 @@ Started 23/11/2026. Media received 17/11/2026 (shot 16/11/2026 on a phone).
 | `build/shoot.cjs` | Headless Edge captures at 390 px and 1440 px; overflow + console errors. |
 | `build/probe.cjs` | Scrolls one selector into view on the live page, waits, captures the viewport + console errors. For embeds, lazy media, pinned sections. Takes a bare page name (`visit`), since Git Bash rewrites `/visit`. |
 | `build/mobile.cjs` | Mobile audit: 6 viewports, overflow/offscreen/tap targets/tiny text/gutters. Must say "All clean". |
-| `.github/workflows/pages.yml` | Publishes `site/` to GitHub Pages (staging) on push to `main`. |
+| `.github/workflows/pages.yml` | Pushes `site/` to `gh-pages` (Pages staging) on push to `main`. No Pages settings needed. |
 | `build/raster.cjs` | Renders an HTML file to PNG over CDP (icons, share card), called by `raster.py`. |
 | `build/zip.py` | Upload zip with `.htaccess` at the top. Refuses a preview build. |
 | `media *.jpeg/.mp4/.zip` | Client originals. Never modified. Zips unpack to `_source/` on demand. |
