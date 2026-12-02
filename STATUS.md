@@ -1,0 +1,132 @@
+# Mianzi Food Garden — status
+
+_Updated 02/12/2026 — preview v3 · location in_
+
+## Location confirmed (02/12/2026)
+
+From the client's Google Maps pin: listing "MIANZI FOOD GARDEN, Embu", plus code
+**CGW4+C7 Embu**, GEO **-0.55394, 37.50569** (Manyatta, Embu County; about 6 km ESE of
+Embu town centre). `facts.py` now carries `AREA = "Embu"`, `COUNTY`, `PLUS_CODE`, `GEO`
+and `MAPS_CID`. Every "Get directions" / "Open in Google Maps" button opens the listing
+itself (`maps.google.com/?cid=…`); JSON-LD gains address region, geo and `hasMap`.
+`verify()` fails if GEO drifts outside the plus-code cell. Still owed: the directions
+sentence (road, turn-off, landmark).
+
+## Mobile pass and staging on GitHub Pages (02/12/2026)
+
+- **`build/mobile.cjs`** audits every page at 320, 360, 390, 414, 768 and 844×390
+  (landscape): overflow, elements past the screen edge, tap targets under 40 px, text
+  under 12 px, unequal gutters. Result: **all clean, 8 pages × 6 viewports**.
+- Fixed on the way: events page overflowed at 320 px (an unwrappable button set the
+  single-column grid's min-content; grids are now `minmax(0, 1fr)` and buttons wrap
+  under 420 px); text links, footer links, phone/email and the copy button now have
+  40–44 px hit areas without changing the visual rhythm; labels raised to 12 px; hero
+  kicker stays on one line at 320 px; the preview's Design button shares the bottom row
+  with Book a table on phones.
+- **Preview builds are noindex** on every page and `robots.txt` disallows everything;
+  release builds are indexable (bar brand/credits/404). `check.py` enforces both ways.
+- **Staging:** `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every
+  push to `main`: https://murayaallen.github.io/mianzi-food-garden/
+  (.htaccess does nothing there; clean URLs still work because Pages serves `menu.html`
+  for `/menu`.) The live site is still the release zip on `public_html`.
+
+## Live map and local search (02/12/2026)
+
+- **Map embed** (`build.map_stage()`): Google's keyless embed of the listing, lazy-loaded,
+  in a gold frame with the listing bar *under* the map, never over Google's logo or
+  attribution. Full size in "Getting here" on `/visit`, slimmer under the visit cards on
+  the home page. Buttons: **Start directions** (turn-by-turn to the pin) and **View the
+  listing** (`?cid=`). CSP `frame-src` allows only `www.google.com` and `maps.google.com`.
+  Verified live (`build/probe.cjs`): renders at 390 and 1440 px, no console or CSP errors.
+- **Way-finding** on `/visit`: area, plus code with a Copy button, parking.
+- **Embu in the copy:** titles and descriptions of home, menu, events, gallery and visit;
+  hero kicker "Mianzi Food Garden · Embu"; new first FAQ "Where exactly are you?"; JSON-LD
+  description. Footer "Embu, Embu County" links to the map.
+- **Phones:** dish cards (home "From the grill", menu "On the table") sit two to a row.
+- Google's listing shows **4.3 ★ from 6 reviews** (02/12/2026). Not quoted on the site:
+  too few to lead with, and it drifts. Ask the client to gather reviews; revisit at ~25.
+
+## Logo iterations, round 2 (02/12/2026)
+
+11 marks on `/brand` (4 originals + Bamboo M refined, The Gate, Bamboo Torch, Leaf M,
+Culm Ring, Garden Arch, Monogram Seal). Review sheet:
+`brand-sheets/logo-iterations-2026-12-02.png`. Which mark shows is generated CSS
+(`brand.logo_css()`). Icons and the share card now render through `build/raster.cjs`
+(CDP); Edge's `--screenshot` switch stopped writing files.
+
+## v3 (02/12/2026): food, a calmer site, and the photo-quality problem
+
+- **Food photography.** 15 stock photos in `stock/` (credits in `stock/CREDITS.md` and on
+  `/credits`): goat choma, pork ribs, wings, beef fry & ugali, chicken & pilau, mukimo,
+  ugali & sukuma, pilau, chips, fried fish, grill shots. Kenyan dishes from Wikimedia
+  Commons (CC0 / CC BY-SA 4.0), grill items from Unsplash. They appear on the home page
+  ("From the grill") and the menu ("On the table"); never in the gallery, which stays the
+  venue only. The menu foot says dish photos are illustrative.
+- **Draft menu extended:** pork choma, chicken wings, beef fry, chicken & pilau, fried
+  tilapia, mukimo & chicken; sides now include pilau and chips. Still `Pending`.
+- **Calmer by default.** `design.EFFECTS` is the motion budget. Off: page curtain, header
+  hide/progress, word-by-word headlines, image wipes, parallax, fireflies, leaf shadows,
+  card tilt. On: day/night hero with embers, gentle fade-ups, fence dividers. Removed from
+  the home page: ticker, pinned "day at Mianzi", statement band, film (moved to the
+  gallery), marquees (now a still mosaic). Events "spaces" no longer stack; a plain grid.
+- **Photo quality.** Audit: day shots sharpness 1,900–3,700; night shots 370–1,550
+  (night-mode smear, lens flare). Policy in `build/photos.py`:
+  - Tier A (day): any size.
+  - Tier B (8 night shots with a clear subject): small cards only, or a softened backdrop
+    behind text (`-bd.webp`: night hero, events band).
+  - 9 photos retired (`photos.RETIRED`), guarded by `check.py`.
+  - Where a section leaned on weak night photos it now uses gradient art: "What's on"
+    cards, and the heroes of gallery, brand, credits and 404.
+
+
+## Built
+
+| Page | State |
+|---|---|
+| `/` Home | Day/night hero (embers at night) · ticker · Karibu · **A day at Mianzi** (pinned scroll story, noon → late, sun dial) · What's on bento (tilt + glint) · walk-the-garden film · statement band (scroll-driven) · grill on night · private hire · gallery marquees · visit · closing CTA |
+| `/menu` | Draft menu card · sticky section tabs · **The choma ritual** (3 steps) |
+| `/events` | Event types · **The spaces** (5 cards that stack as you scroll) · On camera · facilities · booking steps + enquiry form → WhatsApp |
+| `/gallery` | 30 photos · Day / Night / Food & events filter (cards re-deal) · lightbox |
+| `/visit` | Hours · find us · talk to us · getting here · 9 FAQs |
+| `/brand` | **Brand sheet** (noindex): 4 logo concepts, wordmark, 4 palettes, type, share card. In a release it shows only the chosen identity. |
+| `/404` | Real 404, noindex |
+
+### v2 additions
+- **Identity:** four complete marks (Bamboo M · Lantern · Grove · Garden Seal), a custom wordmark cut from Fraunces with leaf-dotted i's, new favicons/app icons and share card rendered from the same SVG.
+- **Palettes:** Bamboo & Ember (default) · Lantern Green · Clay & Charcoal · Midnight Garden. Every colour on the site is a token; all four pass the contrast checks in `design.verify()`.
+- **Design panel** (preview only, bottom-left): switch palette and logo live across the whole site; list and highlight the facts still owed.
+- **Motion:** bamboo-curtain page transitions, header that hides on the way down with a progress hairline, headlines rising word by word, images opening like windows, multi-speed parallax, hero fade/parallax on scroll, marquees that speed up with the scroll, pinned day arc, stacking space cards, rotating plate ring.
+- **Atmosphere:** fireflies in night sections, pointer-following lantern glow, dappled leaf-shadow over day sections, bamboo-fence dividers (two rows of poles), embers in the night hero.
+
+### Verified 23/11/2026
+- `build/check.py` — all checks pass on 7 pages (links, images, alt, one h1, meta, canonical ∈ sitemap, CSP hash, retired claims, image budgets; brand and 404 noindex and out of the sitemap).
+- `build/shoot.cjs` — every page at 390 px and 1440 px: no overflow, no console or CSP errors.
+- Live probes: arc steps and sun dial at three scroll depths (desktop and phone), all four palette/logo combinations, reduced-motion rendering, gallery loads 30/30 images.
+- `build/build.py --dry-release` — release output carries one mark, no Design panel, no stored-choice override; inline-script hash matches the CSP.
+
+## Decide with the client
+1. **Logo** — Bamboo M is the default; 10 complete alternatives on `/brand`.
+2. **Palette** — Bamboo & Ember is the default; three complete alternatives on `/brand`.
+Set both in `build/design.py` (`DEFAULT_LOGO`, `DEFAULT_PALETTE`), then `python build/media.py --force` (icons, share card) and `python build/build.py`.
+
+## Waiting on the client (blocks `--release`)
+
+| Fact in `build/facts.py` | Needed |
+|---|---|
+| `PHONE` | Phone / WhatsApp number — every Book button |
+| `DIRECTIONS` | Road, turn-off and nearest landmark (the pin is in; see below) |
+| `HOURS` | Opening hours per day (placeholder 11:00–23:00 / Fri–Sat to 01:00) |
+| `MENU` | Real items and prices — a photo of the menu boards is enough |
+| `DOMAIN` | e.g. `mianzifoodgarden.co.ke` |
+| `EMAIL` | For the email fallback |
+| `SOCIAL` | Instagram / Facebook / TikTok links |
+| `LOGO` | Their own logo if one exists, else confirm a concept from `/brand` |
+| `EVENT_CAPACITY`, `EVENT_EXTRAS` | Capacity; sound, tents, set menus offered |
+
+Copy to confirm in passing: walk-ins welcome (FAQ), choma sold by weight and the choma ritual steps (menu), the five space names on `/events` (descriptive, not official). Worth asking for: Google reviews to quote, and daylight food photos — there is still only one food photo.
+
+## Next
+1. Client picks logo + palette on `/brand` (staging zip or screenshots)
+2. Fill `facts.py` → `build.py --release` → `check.py --release` → `zip.py`
+3. Upload to `public_html`; verify HTTPS, `/menu`, `/nope` → 404
+4. Google Business Profile + Search Console + sitemap

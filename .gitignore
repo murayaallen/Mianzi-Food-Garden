@@ -1,0 +1,6 @@
+# Re-creatable: unpacked from the client zips by build/media.py
+_source/
+build/.cache/
+build/__pycache__/
+# Upload archives are built, not versioned
+dist/
