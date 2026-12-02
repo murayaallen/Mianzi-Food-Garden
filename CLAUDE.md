@@ -114,8 +114,8 @@ Everything else in `site/` is generated — edit the generator, not the output.
   set its min-content and pushed the events page to 324 px at 320. Use `minmax(0, 1fr)`.
 - Bigger tap areas on inline links without moving anything: padding plus equal negative
   margin (`.btn-line`), with the underline drawn at `calc(100% - 8px)`.
-- Repo: `github.com/murayaallen/mianzi-food-garden` (public, for free Pages). Staging:
-  `murayaallen.github.io/mianzi-food-garden/`. Previews are noindex + robots-blocked.
+- Repo: `github.com/murayaallen/Mianzi-Food-Garden` (public, for free Pages). Staging:
+  `murayaallen.github.io/Mianzi-Food-Garden/`. Previews are noindex + robots-blocked.
 
 ## Commands
 

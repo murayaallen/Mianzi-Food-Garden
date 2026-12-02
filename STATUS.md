@@ -26,9 +26,12 @@ sentence (road, turn-off, landmark).
 - **Preview builds are noindex** on every page and `robots.txt` disallows everything;
   release builds are indexable (bar brand/credits/404). `check.py` enforces both ways.
 - **Staging:** `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every
-  push to `main`: https://murayaallen.github.io/mianzi-food-garden/
+  push to `main`: https://murayaallen.github.io/Mianzi-Food-Garden/
   (.htaccess does nothing there; clean URLs still work because Pages serves `menu.html`
   for `/menu`.) The live site is still the release zip on `public_html`.
+  **One-time step still open:** repo Settings → Pages → Source: *GitHub Actions*
+  (the first run failed at `configure-pages` because Pages was off), then re-run the
+  workflow or push.
 
 ## Live map and local search (02/12/2026)
 
