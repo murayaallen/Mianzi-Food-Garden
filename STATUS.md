@@ -1,6 +1,23 @@
 # Mianzi Food Garden — status
 
-_Updated 02/12/2026 — preview v3 · location in_
+_Updated 03/12/2026 — preview v3 · location in · booking sheet_
+
+## Booking sheet (03/12/2026)
+
+- Every **Book a table** button (header, floating phone button, CTA bands, home/visit
+  cards) now opens a short sheet: **Day** (Today / Tomorrow / another day with a date
+  picker, no past dates), **Time** (Lunch / Afternoon / Evening, pre-picked from the
+  clock), **Guests** (stepper), **Seating** (under the trees / by the fire / near the
+  screen / anywhere), name, optional note. A live line sums it up ("Saturday 12 December ·
+  Evening · 5 guests"); **Send on WhatsApp** opens a chat with the booking written out.
+  Name is remembered on the device. Bottom sheet on phones, centred card on desktop.
+- Without JS, or Ctrl/Cmd-click, the buttons are still plain WhatsApp links. The footer
+  "WhatsApp us" and the visit card's "Message on WhatsApp" stay plain (general chat).
+- Verified headless at 320, 390 and 1440: validation, date picker, stepper, the composed
+  message and the number (`wa.me/254725967235`), focus returns to the button on close.
+- **Menu tabs on phones** read Grill · Plates · Sides · Bar and fit at 320 px with no
+  sideways scroll (screen readers still hear the full names).
+- `check.py` all pass; `mobile.cjs` all clean (8 pages × 6 viewports).
 
 ## Location confirmed (02/12/2026)
 

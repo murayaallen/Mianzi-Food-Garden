@@ -78,6 +78,9 @@ Everything else in `site/` is generated — edit the generator, not the output.
   fails if GEO leaves the plus-code cell. Directions sentence still `Pending`.
 - **Map embed** sits in a frame with its info bar *below*, never overlaid: Google's logo
   and attribution must stay visible. CSP `frame-src` is Google only.
+- **Booking = a sheet that writes the WhatsApp message.** `[data-book]` links open
+  `build.booker()` (a `<dialog>`); no JS means a plain wa.me link. Hours are still `Pending`,
+  so the time choice is Lunch/Afternoon/Evening, never clock slots, until hours are confirmed.
 - **Menu is a draft** built from what the photos show + the standard Kenyan garden
   grill. Prices are `None` and are not rendered until supplied.
 

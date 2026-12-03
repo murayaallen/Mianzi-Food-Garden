@@ -570,6 +570,67 @@
     });
   }
 
+  /* ---- Booking sheet: every "book a table" link opens it ------------------- */
+  const bk = $('[data-booker]');
+  if (bk && typeof bk.showModal === 'function') {
+    const bf = $('[data-booker-form]', bk), berr = $('[data-form-error]', bk), sum = $('[data-bk-summary]', bk);
+    const dateBox = $('[data-bk-date]', bk), dateIn = $('#bk-date', bk), guests = $('#bk-guests', bk), nameIn = $('#bk-name', bk);
+    const bkNumber = (() => { const a = $('a[data-book]'); return a ? new URL(a.href).pathname.replace(/\D/g, '') : ''; })();
+    const iso = (t) => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const long = (s) => new Date(s + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    let opener = null;
+    const pick = (n) => { const c = $(`input[name="${n}"]:checked`, bk); return c ? c.value : ''; };
+    const dayText = () => {
+      const d0 = pick('day');
+      if (d0 === 'today') return 'Today, ' + long(iso(Date.now()));
+      if (d0 === 'tomorrow') return 'Tomorrow, ' + long(iso(Date.now() + 864e5));
+      return dateIn.value ? long(dateIn.value) : '';
+    };
+    const n = () => Math.max(1, Math.min(200, parseInt(guests.value, 10) || 1));
+    const refresh = () => {
+      dateBox.hidden = pick('day') !== 'other';
+      const bits = [dayText(), pick('time'), n() + (n() === 1 ? ' guest' : ' guests')].filter(Boolean);
+      sum.textContent = bits.join(' · ');
+    };
+    const open = (e) => {
+      opener = e.currentTarget;
+      dateIn.min = iso(Date.now());
+      if (!pick('time')) { const h = new Date().getHours(); const t = $(`input[name="time"][value="${h < 14 ? 'Lunch' : h < 17 ? 'Afternoon' : 'Evening'}"]`, bk); if (t) t.checked = true; }
+      try { if (!nameIn.value) nameIn.value = localStorage.getItem('mz-name') || ''; } catch (x) { /* */ }
+      berr.hidden = true; refresh();
+      bk.showModal(); root.classList.add('lb-open');
+      const first = $('input[name="day"]:checked', bk); if (first) first.focus();
+    };
+    $$('[data-book]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); open(e);
+    }));
+    bk.addEventListener('close', () => { root.classList.remove('lb-open'); if (opener) opener.focus(); });
+    $('[data-booker-close]', bk).addEventListener('click', () => bk.close());
+    bk.addEventListener('click', (e) => { if (e.target === bk) bk.close(); });
+    $$('[data-bk-step]', bk).forEach((b) => b.addEventListener('click', () => { guests.value = Math.max(1, Math.min(200, n() + +b.dataset.bkStep)); refresh(); }));
+    bf.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); berr.hidden = true; } refresh(); });
+    bf.addEventListener('change', () => { refresh(); if (pick('day') === 'other' && document.activeElement && document.activeElement.name === 'day') dateIn.focus(); });
+    bf.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const miss = [];
+      [nameIn, dateIn].forEach((i) => i.removeAttribute('aria-invalid'));
+      if (pick('day') === 'other' && !dateIn.value) { miss.push('the day'); dateIn.setAttribute('aria-invalid', 'true'); }
+      if (!nameIn.value.trim()) { miss.push('your name'); nameIn.setAttribute('aria-invalid', 'true'); }
+      if (miss.length) { berr.textContent = 'Please add ' + miss.join(' and ') + '.'; berr.hidden = false; (pick('day') === 'other' && !dateIn.value ? dateIn : nameIn).focus(); return; }
+      berr.hidden = true;
+      try { localStorage.setItem('mz-name', nameIn.value.trim()); } catch (x) { /* */ }
+      const notes = String(new FormData(bf).get('notes') || '').trim();
+      const msg = ['Hello Mianzi Food Garden, I would like to book a table.', '',
+        `Name: ${nameIn.value.trim()}`, `Day: ${dayText()}`, `Time: ${pick('time') || 'Any time'}`,
+        `Guests: ${n()}`, `Seating: ${pick('seat') || 'Anywhere'}`].concat(notes ? [`Notes: ${notes}`] : []).join('\n');
+      const url = `https://wa.me/${bkNumber}?text=${encodeURIComponent(msg)}`;
+      const w = window.open(url, '_blank', 'noopener');
+      if (!w) location.href = url;
+      bk.close();
+    });
+  }
+
   /* ---- Copy buttons (the plus code) -------------------------------------- */
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const text = b.getAttribute('data-copy'), label = $('[data-copy-label]', b) || b;

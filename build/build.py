@@ -118,6 +118,9 @@ ICONS = {
     "chev-r": '<path d="M9 5l7 7-7 7"/>',
     "chev-d": '<path d="M6 9l6 6 6-6"/>',
     "close": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "minus": '<path d="M6 12h12"/>',
+    "plus": '<path d="M12 6v12M6 12h12"/>',
+    "screen": '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
     "calendar": '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     "route": '<path d="M12 2.8l9.2 9.2-9.2 9.2L2.8 12z"/><path d="M9.5 14.5v-2.5a1.5 1.5 0 0 1 1.5-1.5h4M13 8.5l2 2-2 2"/>',
     "key": '<circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16 7l2.5 2.5M18.5 4.5L21 7"/>',
@@ -373,7 +376,7 @@ def header(page):
   <div class="container header-inner">
     <a class="brand" href="./" aria-label="{F.NAME}, home">{brand_lockup()}</a>
     <nav class="nav" aria-label="Main"><ul>{links}</ul></nav>
-    <a class="btn btn-ember btn-sm header-cta" href="{wa(WA_BOOK)}" target="_blank" rel="noopener">{icon("whatsapp")}<span>Book a table</span></a>
+    <a class="btn btn-ember btn-sm header-cta" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book>{icon("whatsapp")}<span>Book a table</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger>
       <span class="burger-lines" aria-hidden="true"><span></span><span></span></span><span class="sr-only">Open menu</span>
     </button>
@@ -384,7 +387,7 @@ def header(page):
   <div class="drawer-inner">
     <nav aria-label="Mobile"><ul class="drawer-nav">{dlinks}</ul></nav>
     <div class="drawer-foot">
-      <a class="btn btn-ember" href="{wa(WA_BOOK)}" target="_blank" rel="noopener">{icon("whatsapp")}Book on WhatsApp</a>
+      <a class="btn btn-ember" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book>{icon("whatsapp")}Book on WhatsApp</a>
       <a class="btn btn-ghost" href="{F.tel_href()}">{icon("phone")}Call {pend(F.PHONE, "PHONE")}</a>
       <p class="drawer-note">{icon("pin")}{pend(F.AREA, "AREA")}</p>
     </div>
@@ -451,7 +454,8 @@ def footer():
     <p><a href="credits">Photo credits</a> · <span class="f-meaning"><em>Mianzi</em> · bamboo, in Swahili</span></p>
   </div>
 </footer>
-<a class="fab" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-fab>{icon("whatsapp")}<span>Book a table</span></a>{panel}
+{booker()}
+<a class="fab" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book data-fab>{icon("whatsapp")}<span>Book a table</span></a>{panel}
 <script src="{asset_v('js/site.js')}" defer></script>
 </body>
 </html>
@@ -519,6 +523,58 @@ def page_hero(slug, eyebrow_html, title_html, lede, actions="", art=None):
 </section>"""
 
 
+def booker():
+    """The booking sheet: day, time, guests, seating, name -> a written WhatsApp message.
+    Opened by any [data-book] link; without JS (or <dialog>) those links go straight to WhatsApp."""
+    def chips(name, items, checked=None):
+        return "".join(
+            f'<label class="bk-chip"><input type="radio" name="{name}" value="{esc(v)}"'
+            f'{" checked" if v == checked else ""}>'
+            f'<span>{icon(ic) if ic else ""}{esc(t)}</span></label>'
+            for v, t, ic in items)
+    day = chips("day", [("today", "Today", None), ("tomorrow", "Tomorrow", None), ("other", "Another day", "calendar")], "today")
+    time = chips("time", [("Lunch", "Lunch", "sun"), ("Afternoon", "Afternoon", "leaf"), ("Evening", "Evening", "moon")])
+    seat = chips("seat", [("Under the trees", "Under the trees", "tree"), ("By the fire", "By the fire", "fire"),
+                          ("Near the screen", "Near the screen", "screen"), ("Anywhere", "Anywhere", None)], "Anywhere")
+    return f"""<dialog class="booker" data-booker aria-labelledby="bk-title">
+  <form class="booker-sheet" data-booker-form novalidate>
+    <div class="booker-head">
+      <span class="booker-mark on-dark" aria-hidden="true">{mark()}</span>
+      <div>
+        <p class="booker-kicker">Book a table</p>
+        <h2 class="booker-title" id="bk-title">A table <em>under the trees.</em></h2>
+      </div>
+      <button class="booker-close" type="button" data-booker-close aria-label="Close">{icon("close")}</button>
+    </div>
+    <fieldset class="bk-group"><legend>Day</legend>
+      <div class="bk-chips">{day}</div>
+      <div class="field bk-date" data-bk-date hidden><label for="bk-date" class="sr-only">Pick a day</label><input id="bk-date" name="date" type="date"></div>
+    </fieldset>
+    <fieldset class="bk-group"><legend>Time</legend>
+      <div class="bk-chips bk-chips-3">{time}</div>
+    </fieldset>
+    <fieldset class="bk-group bk-guests-row"><legend>Guests</legend>
+      <div class="bk-stepper">
+        <button type="button" data-bk-step="-1" aria-label="One guest fewer">{icon("minus")}</button>
+        <input id="bk-guests" name="guests" type="number" inputmode="numeric" min="1" max="200" value="2" aria-label="Number of guests">
+        <button type="button" data-bk-step="1" aria-label="One guest more">{icon("plus")}</button>
+      </div>
+    </fieldset>
+    <fieldset class="bk-group"><legend>Where would you like to sit?</legend>
+      <div class="bk-chips bk-chips-2">{seat}</div>
+    </fieldset>
+    <div class="bk-pair">
+      <div class="field"><label for="bk-name">Your name</label><input id="bk-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="bk-notes">Anything we should know? <span class="opt">(optional)</span></label><input id="bk-notes" name="notes" placeholder="A birthday, the match…"></div>
+    </div>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <p class="bk-summary" data-bk-summary aria-live="polite"></p>
+    <button class="btn btn-ember btn-block" type="submit">{icon("whatsapp")}Send on WhatsApp</button>
+    <p class="bk-alt">It opens WhatsApp with your message written; send it and we will confirm. Rather talk? <a href="{F.tel_href()}">Call {pend(F.PHONE, "PHONE")}</a></p>
+  </form>
+</dialog>"""
+
+
 def cta_band(title_html="Your table is <em>under the trees.</em>",
              lede="Message us to book a table, plan an event or ask what is on tonight. Or just come by."):
     return f"""<section class="cta-band theme-night on-dark">
@@ -529,7 +585,7 @@ def cta_band(title_html="Your table is <em>under the trees.</em>",
     <h2 class="display display-xl" data-split>{title_html}</h2>
     <p class="lede" data-reveal>{lede}</p>
     <div class="cta-row center" data-reveal>
-      <a class="btn btn-ember btn-lg" href="{wa(WA_BOOK)}" target="_blank" rel="noopener">{icon("whatsapp")}Book on WhatsApp</a>
+      <a class="btn btn-ember btn-lg" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book>{icon("whatsapp")}Book on WhatsApp</a>
       <a class="btn btn-ghost btn-lg" href="{F.tel_href()}">{icon("phone")}Call {pend(F.PHONE, "PHONE")}</a>
     </div>
   </div>
@@ -616,7 +672,7 @@ def page_home():
       <span data-for="night">When the lanterns come on and the fires are lit, the grill gets busy and the garden comes alive after dark.</span>
     </p>
     <div class="cta-row" data-reveal>
-      <a class="btn btn-ember btn-lg" href="{wa(WA_BOOK)}" target="_blank" rel="noopener">{icon("whatsapp")}Book a table</a>
+      <a class="btn btn-ember btn-lg" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book>{icon("whatsapp")}Book a table</a>
       <a class="btn btn-ghost btn-lg" href="menu">See the menu{icon("arrow")}</a>
     </div>
   </div>
@@ -784,7 +840,12 @@ def page_menu():
                          "Charcoal, smoke and cold drinks. Pick your cut and it goes straight onto the fire.",
                          f'<a class="btn btn-ember" href="{wa(WA_GRILL)}" target="_blank" rel="noopener">{icon("whatsapp")}Ask what is on today</a>'))
     sections = val(F.MENU)
-    tabs = "".join(f'<li><a href="#{s["id"]}">{esc(s["title"])}</a></li>' for s in sections)
+    short = {"Off the grill": "Grill", "From the bar": "Bar"}   # phones: all four tabs fit, no sideways scroll
+
+    def tab_label(t):
+        return (f'<span class="t-long">{esc(t)}</span><span class="t-short" aria-hidden="true">{esc(short[t])}</span>'
+                if t in short else esc(t))
+    tabs = "".join(f'<li><a href="#{s["id"]}">{tab_label(s["title"])}</a></li>' for s in sections)
     blocks = []
     for s in sections:
         rows = []
@@ -1140,7 +1201,7 @@ def page_visit():
            header("visit"), '<main id="main">']
     out.append(page_hero("day-tables", "Visit us", "Karibu <em>Mianzi.</em>",
                          "Hours, directions and the quickest way to reach us. The gate is open; the shade is free.",
-                         f'<a class="btn btn-ember" href="{wa(WA_BOOK)}" target="_blank" rel="noopener">{icon("whatsapp")}Book a table</a>'
+                         f'<a class="btn btn-ember" href="{wa(WA_BOOK)}" target="_blank" rel="noopener" data-book>{icon("whatsapp")}Book a table</a>'
                          f'<a class="btn btn-ghost" href="{directions_href()}" target="_blank" rel="noopener">{icon("route")}Get directions</a>'))
     out.append(visit_cards())
     faq = "".join(f"""
