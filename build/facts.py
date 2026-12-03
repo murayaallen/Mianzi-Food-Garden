@@ -51,8 +51,9 @@ LOGO = "Garden Seal"   # chosen from the /brand concepts, 02/12/2026 (design.DEF
 # Contact
 # ---------------------------------------------------------------------------
 # Display form, Kenyan style. The wa.me / tel: forms are derived, never typed.
-PHONE = Pending("+254 700 000 000", "Phone / WhatsApp number")
-EMAIL = Pending("hello@mianzifoodgarden.co.ke", "Email address")
+PHONE = "+254 725 967 235"             # confirmed 03/12/2026; also the WhatsApp number
+# Interim address supplied 03/12/2026 ("for now"); swap for a domain address once DOMAIN is live.
+EMAIL = "alcarhireservices@gmail.com"
 
 SOCIAL = Pending({
     "instagram": "https://www.instagram.com/",

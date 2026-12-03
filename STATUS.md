@@ -19,8 +19,9 @@ sentence (road, turn-off, landmark).
 switchable). Favicons, app icons and the share card re-rendered from it. `facts.LOGO`
 confirmed. The other ten concepts stay in `brand.MARKS` as the archive.
 
-**Phone number received but not entered:** "+25425967235" has 8 digits after +254;
-a Kenyan number has 9. Awaiting the corrected number.
+**Contact confirmed (03/12/2026):** phone/WhatsApp **+254 725 967 235**; email
+**alcarhireservices@gmail.com** (interim, "for now": swap for a domain address when
+`DOMAIN` is live). Every Book/WhatsApp button, call link, footer and JSON-LD now carry them.
 
 ## Mobile pass and staging on GitHub Pages (02/12/2026)
 
@@ -123,14 +124,11 @@ Set both in `build/design.py` (`DEFAULT_LOGO`, `DEFAULT_PALETTE`), then `python 
 
 | Fact in `build/facts.py` | Needed |
 |---|---|
-| `PHONE` | Phone / WhatsApp number — every Book button |
 | `DIRECTIONS` | Road, turn-off and nearest landmark (the pin is in; see below) |
 | `HOURS` | Opening hours per day (placeholder 11:00–23:00 / Fri–Sat to 01:00) |
 | `MENU` | Real items and prices — a photo of the menu boards is enough |
 | `DOMAIN` | e.g. `mianzifoodgarden.co.ke` |
-| `EMAIL` | For the email fallback |
 | `SOCIAL` | Instagram / Facebook / TikTok links |
-| `LOGO` | Their own logo if one exists, else confirm a concept from `/brand` |
 | `EVENT_CAPACITY`, `EVENT_EXTRAS` | Capacity; sound, tents, set menus offered |
 
 Copy to confirm in passing: walk-ins welcome (FAQ), choma sold by weight and the choma ritual steps (menu), the five space names on `/events` (descriptive, not official). Worth asking for: Google reviews to quote, and daylight food photos — there is still only one food photo.
