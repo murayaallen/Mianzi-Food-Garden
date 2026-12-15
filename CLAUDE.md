@@ -32,6 +32,8 @@ Started 23/11/2026. Media received 17/11/2026 (shot 16/11/2026 on a phone).
 | `.github/workflows/pages.yml` | Pushes `site/` to `gh-pages` (Pages staging) on push to `main`. No Pages settings needed. |
 | `build/raster.cjs` | Renders an HTML file to PNG over CDP (icons, share card), called by `raster.py`. |
 | `build/zip.py` | Upload zip with `.htaccess` at the top. Refuses a preview build. |
+| `posters/posters.py` | Festive posters: `SCHEDULE` + facts → 4 PNGs (4:5) in the chosen Bold Script type (Great Vibes + Montserrat, `FONT_SETS`) via `posters/render.cjs`, layout-checked. One schedule, four backgrounds. Fonts (OFL) in `posters/fonts/`. |
+| `posters/decorations.py` | Cuts the real CC0 decoration photos (`posters/deco/src/`) into the poster layers. Credits in `posters/deco/CREDITS.md`. |
 | `media *.jpeg/.mp4/.zip` | Client originals. Never modified. Zips unpack to `_source/` on demand. |
 
 Hand-written: `site/css/site.css`, `site/js/site.js`, `build/htaccess.conf`.
@@ -83,6 +85,9 @@ Everything else in `site/` is generated — edit the generator, not the output.
   so the time choice is Lunch/Afternoon/Evening, never clock slots, until hours are confirmed.
 - **Menu is a draft** built from what the photos show + the standard Kenyan garden
   grill. Prices are `None` and are not rendered until supplied.
+
+- **Poster type: Bold Script** (Great Vibes + Montserrat), chosen 15/12/2026 over Classic and
+  Engraved. No lit tree, no glow dots, no fence on the posters.
 
 ## Layout lessons already paid for
 

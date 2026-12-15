@@ -4,3 +4,18 @@ build/.cache/
 build/__pycache__/
 # Upload archives are built, not versioned
 dist/
+
+# Posters: render scratch; the sample is another venue's artwork (reference only, never published)
+posters/_html/
+sample concept.jpeg
+posters/__pycache__/
+# Render PNGs: rebuilt by posters.py; the deliverables are the JPGs in posters/final/
+posters/out/
+# Third-party images the client sent with no redistributable licence (public repo):
+# the fairy lights are a Freepik download, the tree's origin is unknown. Used locally only.
+christmas-fairy-light-garland-*.avif
+images.jfif
+posters/deco/src/fairy-lights.png
+posters/deco/fairy-lights.png
+posters/deco/src/lit-tree.png
+posters/deco/lit-tree.png

@@ -1,6 +1,54 @@
 # Mianzi Food Garden — status
 
-_Updated 03/12/2026 — preview v3 · location in · booking sheet_
+_Updated 15/12/2026 — preview v3 · booking sheet · festive posters_
+
+## Festive-season posters (15/12/2026)
+
+Four 4:5 posters (2160 × 2700 px, Instagram/WhatsApp/Facebook), same information on each,
+one per client background photo (`background 1–4.jpeg`, received 15/12/2026): pool, day
+garden, garden lights, fire pit. **Type: Bold Script, chosen 15/12/2026**: Great Vibes *Festive*
++ Montserrat (SIL OFL, `posters/fonts/`). Output `posters/out/script/poster-*.png`, side by side in
+`posters/out/sheet-script.jpg`. Build: `python posters/posters.py`. Classic (Playfair) and Engraved
+(Cinzel + Cormorant) were shown and dropped; do not reopen.
+**Ready to post:** `posters/final/`: `Mianzi Festive Season 1–4 - <name>.jpg` (2160 × 2700,
+print/WhatsApp) plus `(1080x1350).jpg` copies (Instagram/Facebook native size).
+**Not in git (public repo):** the client's fairy-light `.avif` (Freepik) and `images.jfif` (tree, unknown
+origin), and their cut-outs. To rebuild posters on another machine, copy the `.avif` across and
+convert it to `posters/deco/src/fairy-lights.png`; `posters.py` stops with that message otherwise.
+
+- **Professional pass (15/12/2026, client's call):** lit tree removed; random glow dots and the
+  fence silhouettes gone; every title line on one left edge; schedule as a ruled table (double
+  gold hairline, solid row rules, diamond markers on the two main nights); bottom band with a
+  double gold rule and a vertical divider between booking and location. The check now also fails
+  if a bauble touches the title, the cluster touches the schedule, or a set's fonts did not load.
+
+- **Content** follows the client's sample (`sample concept.jpeg`, another venue's flyer, kept
+  out of git): Sun 20 Mugithi Night · Thu 24 Christmas Eve · Fri 25 Christmas Party · Sat 26
+  Boxing Day · Sun 27 Mugithi Sunday · Thu 31 Crossover Night · Fri 1 Jan New Year Party.
+  Weekdays checked against the 2026/27 calendar in `verify()`.
+- **Left off on purpose:** the sample's artist and DJ (that venue's line-up). If Mianzi has
+  its own act, set `HEADLINER` in `posters/posters.py` and rebuild: it prints under the schedule.
+- Phone, name, area and plus code come from `build/facts.py`. The render check fails on
+  text outside the safe area, clipped event names, panel/band collisions, a missing fact
+  or a font that did not load.
+- Poster 4's photo is mirrored: the guest (and the blur patch over their face in the
+  original) sits behind the schedule panel; the fire pit is in the open.
+- To confirm with the client: the schedule itself, and whether "Pool" belongs in the offer line.
+- **Real decorations (15/12/2026):** the drawn lights, baubles and star are replaced by
+  photographs, all CC0 from Wikimedia Commons (credits in `posters/deco/CREDITS.md`): a fir
+  garland and corner with cones, bronze baubles and bells; two red baubles on gold threads;
+  a silver/champagne cluster on the band. (The lit paper star beside the headline was removed
+  at the client's request, 15/12/2026.)
+  `posters/decorations.py` cuts them from `posters/deco/src/` and reruns when a source changes.
+  The render check now also fails if the cluster touches the location text.
+- **Client images added (15/12/2026):** golden fairy lights draped over the top garland
+  (screen-blended; the file's fake checkerboard "transparency" is crushed out). The lit tree
+  (`images.jfif`) is cut but **no longer used** (removed 15/12/2026).
+  **Licence open:** the lights look like a Freepik download (credit needed unless Premium).
+  See `posters/deco/CREDITS.md`.
+- **No contact button (15/12/2026, client's call):** the orange pill is gone; the number is set
+  large in the set's display face under a "Book a table · WhatsApp or call" label with small
+  WhatsApp and phone icons. Type enlarged throughout (events 29–36 px, dates 38–42 px at 1080 wide).
 
 ## Booking sheet (03/12/2026)
 
