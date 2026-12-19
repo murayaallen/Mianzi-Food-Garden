@@ -32,7 +32,7 @@ Started 23/11/2026. Media received 17/11/2026 (shot 16/11/2026 on a phone).
 | `.github/workflows/pages.yml` | Pushes `site/` to `gh-pages` (Pages staging) on push to `main`. No Pages settings needed. |
 | `build/raster.cjs` | Renders an HTML file to PNG over CDP (icons, share card), called by `raster.py`. |
 | `build/zip.py` | Upload zip with `.htaccess` at the top. Refuses a preview build. |
-| `posters/posters.py` | Festive posters: `SCHEDULE` + facts → 4 PNGs (4:5) in the chosen Bold Script type (Great Vibes + Montserrat, `FONT_SETS`) via `posters/render.cjs`, layout-checked. One schedule, four backgrounds. Fonts (OFL) in `posters/fonts/`. |
+| `posters/posters.py` | Festive posters: `SCHEDULE` + facts → 4 PNGs (4:5) in the chosen Bold Script type (Great Vibes + Montserrat, `FONT_SETS`) via `posters/render.cjs`, layout-checked. One schedule, four backgrounds; `LAYOUTS` holds five arrangements; `DEFAULT_LAYOUT = "tiles"` is exported (client's pick 19/12/2026), the rest redraw with `--iterations`. Fonts (OFL) in `posters/fonts/`. |
 | `posters/decorations.py` | Cuts the real CC0 decoration photos (`posters/deco/src/`) into the poster layers. Credits in `posters/deco/CREDITS.md`. |
 | `media *.jpeg/.mp4/.zip` | Client originals. Never modified. Zips unpack to `_source/` on demand. |
 
@@ -86,8 +86,13 @@ Everything else in `site/` is generated — edit the generator, not the output.
 - **Menu is a draft** built from what the photos show + the standard Kenyan garden
   grill. Prices are `None` and are not rendered until supplied.
 
+- **Festive programme is posters only, not on the website** (client's call, 16/12/2026). A festive
+  section with bookable night tickets was built and removed; do not re-propose it.
 - **Poster type: Bold Script** (Great Vibes + Montserrat), chosen 15/12/2026 over Classic and
   Engraved. No lit tree, no glow dots, no fence on the posters.
+- **Poster layout: Date tiles** (client, 19/12/2026), over Marquee, Timeline, Gold ribbon and the old card.
+- **Poster type: two sizes only** (client, 19/12/2026): 52 px and 28 px; only "Festive" and the logo lockup differ.
+  Contrast (gold, weight, capitals) marks the hierarchy, not size. Place reads just "Embu".
 - **Posters (client, 15/12/2026):** brand lockup big and bold, the seal with a plate under the
   bamboo (`brand.py` `sealp`, posters only; the site keeps the locked seal), a see-through
   programme card, no small print. Keep every poster text at 18 px or more at 1080 wide.

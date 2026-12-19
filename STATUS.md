@@ -1,6 +1,6 @@
 # Mianzi Food Garden — status
 
-_Updated 15/12/2026 — preview v3 · booking sheet · festive posters_
+_Updated 19/12/2026 — preview v3 · booking sheet · festive posters_
 
 ## Festive-season posters (15/12/2026)
 
@@ -16,7 +16,7 @@ writes these itself once every check passes (`--no-export` for drafts).
 **Not in git (public repo):** the client's fairy-light `.avif` (Freepik) and `images.jfif` (tree, unknown
 origin), and their cut-outs. Without them the posters build with no fairy lights (a note says so);
 to bring the lights back, copy the `.avif` across and convert it to `posters/deco/src/fairy-lights.png`.
-The current finals (redesign below) were built on a machine without them, so they have no fairy lights.
+The finals of 19/12/2026 were built on the machine that has them, so the fairy lights are back.
 
 - **Redesign (15/12/2026, client's brief):**
   - **Brand big and bold:** seal 200 px and wordmark 126 px high (at 1080 wide), the wordmark
@@ -28,15 +28,32 @@ The current finals (redesign below) were built on a machine without them, so the
   - **See-through programme card:** the shade and the card are both much lighter; the words
     carry their own shadow. Poster 4 has a soft dark veil over the grey face-blur patch that
     the darker card used to hide.
-  - **Programme reworded to the client's three items:** Sun 20–Thu 24 Dec *Good Food & Music,
-    celebrating the year together* · Fri 25 Dec *Christmas Day, celebrations & fireworks* ·
-    Thu 31 Dec *New Year's Eve, countdown & New Year fireworks*. Mugithi nights, Boxing Day and
-    the 1 Jan party are off. Weekdays are computed from the dates.
+  - **Layout: Date tiles, client's pick 19/12/2026** (`DEFAULT_LAYOUT` in `posters.py`; exported to `final/`).
+    One 960 px column on the brand's left edge: centred headings alike, the season items on one row
+    (24 px, ember diamonds) with the menu under them, three equal event tiles, every line on one line.
+    The other iterations (Marquee, Timeline, Gold ribbon) and the old card ("ledger") stay in `LAYOUTS`;
+    `--iterations` redraws them into `posters/out/iterations/`.
+  - **Type and copy (client, 19/12/2026, after the tiles pick):** two type sizes only, 52 px (Season, dates,
+    phone) and 28 px (everything else); "Festive" and the logo lockup are the only exceptions. Distinction
+    is by gold, weight and capitals. The sign-off is Montserrat now, not script. `check()` fails on a third
+    size (`data-two-sizes`). Copy: "Competitive games" (was pool; cue icon kept), "Midnight fireworks
+    display", place just "Embu".
+  - **Legibility vs photo (client, 19/12/2026: "some text is not visible", then "now the background is barely
+    visible"):** darkness only where the words are: a tight glow behind each heading, frosted cards (the photo
+    blurred 5 px behind a .5 tint), a soft pool behind "Season", brighter gold on dates and headings. No
+    full-width wash. The build measures contrast (words hidden, each line against the brightest 5 % behind
+    it, shadow ignored); `MIN_CONTRAST = 4.5` (WCAG AA). 7:1 was reached once but blacked out the photos.
+    Finals, weakest line: 5.6 / 6.1 / 8.6 / 5.3 : 1.
+  - **Programme (client, 19/12/2026, second brief):** the card has two parts.
+    *Throughout the festive season:* great music · competitive games · your favourite food (goat ribs,
+    nyama choma, kienyeji chicken, soup), with gold icons (music note added in `posters.py`).
+    *Special events:* Thu 24 Dec, Christmas Eve, midnight fireworks display · Fri 25 Dec, Christmas Day, "Christmas in the garden" (added on request; the line under it is ours, confirm with the client) · Thu 31 Dec, New Year's Eve,
+    fireworks display. Data: `SEASON_LABEL`, `ALL_SEASON`, `FARE`, `EVENTS_LABEL`, `PROGRAMME`.
+    The render check now also fails if any line in the card comes within 25 px of its edge
+    (proven against the first draft, where "Competitive pool" touched the rule).
   - **Small print removed:** the kicker, "under the trees at…", the programme header, the offer
     line (nyama choma · fire pits · cold drinks · pool) and the plus code. Nothing on the poster
     is under 18 px at 1080 wide now.
-  - To confirm with the client: whether "20–24" should be "20–25" (the brief said "between the
-    20th and 25th"; the 25th has its own Christmas row).
 
 - **Professional pass (15/12/2026, client's call):** lit tree removed; random glow dots and the
   fence silhouettes gone; every title line on one left edge; schedule as a ruled table (double
