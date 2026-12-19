@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /   # preview build: placeholder facts, not for search engines
+
+Sitemap: https://mianzifoodgarden.co.ke/sitemap.xml
