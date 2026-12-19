@@ -11,10 +11,32 @@ garden, garden lights, fire pit. **Type: Bold Script, chosen 15/12/2026**: Great
 `posters/out/sheet-script.jpg`. Build: `python posters/posters.py`. Classic (Playfair) and Engraved
 (Cinzel + Cormorant) were shown and dropped; do not reopen.
 **Ready to post:** `posters/final/`: `Mianzi Festive Season 1–4 - <name>.jpg` (2160 × 2700,
-print/WhatsApp) plus `(1080x1350).jpg` copies (Instagram/Facebook native size).
+print/WhatsApp) plus `(1080x1350).jpg` copies (Instagram/Facebook native size). `posters.py` now
+writes these itself once every check passes (`--no-export` for drafts).
 **Not in git (public repo):** the client's fairy-light `.avif` (Freepik) and `images.jfif` (tree, unknown
-origin), and their cut-outs. To rebuild posters on another machine, copy the `.avif` across and
-convert it to `posters/deco/src/fairy-lights.png`; `posters.py` stops with that message otherwise.
+origin), and their cut-outs. Without them the posters build with no fairy lights (a note says so);
+to bring the lights back, copy the `.avif` across and convert it to `posters/deco/src/fairy-lights.png`.
+The current finals (redesign below) were built on a machine without them, so they have no fairy lights.
+
+- **Redesign (15/12/2026, client's brief):**
+  - **Brand big and bold:** seal 200 px and wordmark 126 px high (at 1080 wide), the wordmark
+    thickened with a stroke, "FOOD GARDEN" in 700 weight, a dark pool behind so the garland
+    never eats it. The check fails if the brand drops below 8 % (wordmark) / 12 % (seal) of the height.
+  - **Seal with a plate:** the grove stands on a plate with the ember under it (food over the
+    fire). `brand.py` shape `sealp`, posters only: it is in `SHAPES`, not `MARKS`, so the site
+    still carries the locked Garden Seal. Roll it out to the site only if the client asks.
+  - **See-through programme card:** the shade and the card are both much lighter; the words
+    carry their own shadow. Poster 4 has a soft dark veil over the grey face-blur patch that
+    the darker card used to hide.
+  - **Programme reworded to the client's three items:** Sun 20–Thu 24 Dec *Good Food & Music,
+    celebrating the year together* · Fri 25 Dec *Christmas Day, celebrations & fireworks* ·
+    Thu 31 Dec *New Year's Eve, countdown & New Year fireworks*. Mugithi nights, Boxing Day and
+    the 1 Jan party are off. Weekdays are computed from the dates.
+  - **Small print removed:** the kicker, "under the trees at…", the programme header, the offer
+    line (nyama choma · fire pits · cold drinks · pool) and the plus code. Nothing on the poster
+    is under 18 px at 1080 wide now.
+  - To confirm with the client: whether "20–24" should be "20–25" (the brief said "between the
+    20th and 25th"; the 25th has its own Christmas row).
 
 - **Professional pass (15/12/2026, client's call):** lit tree removed; random glow dots and the
   fence silhouettes gone; every title line on one left edge; schedule as a ruled table (double
@@ -33,7 +55,7 @@ convert it to `posters/deco/src/fairy-lights.png`; `posters.py` stops with that 
   or a font that did not load.
 - Poster 4's photo is mirrored: the guest (and the blur patch over their face in the
   original) sits behind the schedule panel; the fire pit is in the open.
-- To confirm with the client: the schedule itself, and whether "Pool" belongs in the offer line.
+- (Superseded by the redesign: the seven-night schedule and the offer line are gone.)
 - **Real decorations (15/12/2026):** the drawn lights, baubles and star are replaced by
   photographs, all CC0 from Wikimedia Commons (credits in `posters/deco/CREDITS.md`): a fir
   garland and corner with cones, bronze baubles and bells; two red baubles on gold threads;

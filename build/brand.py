@@ -83,6 +83,17 @@ def leaf(base, tip, width, bend=0.0, cls="l"):
     return f'<path class="{cls}" d="{d}"/>'
 
 
+def plate(cx, y, w, depth, ry=1.3):
+    """A serving plate seen from the side: pale rim on top, shallow gold dish, small foot."""
+    x0, x1 = cx - w / 2, cx + w / 2
+    return [
+        f'<path class="c" d="M{f(x0)} {f(y)}H{f(x1)}C{f(x1)} {f(y + depth * .42)} {f(cx + w * .3)} {f(y + depth)} {f(cx)} {f(y + depth)}'
+        f'C{f(cx - w * .3)} {f(y + depth)} {f(x0)} {f(y + depth * .42)} {f(x0)} {f(y)}Z"/>',
+        f'<ellipse class="l" cx="{f(cx)}" cy="{f(y)}" rx="{f(w / 2)}" ry="{f(ry)}"/>',
+        f'<rect class="c" x="{f(cx - w * .17)}" y="{f(y + depth + .5)}" width="{f(w * .34)}" height="1.4" rx=".7"/>',
+    ]
+
+
 def flame(cx, cy, r, cls="e"):
     """A teardrop flame, point up."""
     d = (f"M{f(cx)} {f(cy - 2.15 * r)}C{f(cx + .4 * r)} {f(cy - 1.35 * r)} {f(cx + r)} {f(cy - .95 * r)} {f(cx + r)} {f(cy)}"
@@ -147,6 +158,18 @@ def _seal():
     inner = "".join(_grove())
     s.append(f'<g transform="translate(15.2 13.2) scale(.525)">{inner}</g>')
     s.append(flame(32, 50.6, 1.9))
+    return s
+
+
+def _seal_plate():
+    """The Garden Seal with the grove standing on a plate and the ember under it: food over
+    the fire. Festive posters only (15/12/2026); not in MARKS, so the site keeps the seal."""
+    s = ['<circle class="c-stroke" cx="32" cy="32" r="30" fill="none" stroke-width="2.4"/>',
+         '<circle class="c-stroke" cx="32" cy="32" r="25.6" fill="none" stroke-width=".8"/>']
+    inner = "".join(_grove())
+    s.append(f'<g transform="translate(16 9.4) scale(.5)">{inner}</g>')
+    s += plate(32, 38.6, 36, 4.4)
+    s.append(flame(32, 50.4, 1.8))
     return s
 
 
@@ -226,7 +249,7 @@ def _sealm():
 
 SHAPES = {"monogram": _monogram, "lantern": _lantern, "grove": _grove, "seal": _seal,
           "monogram2": _monogram2, "gate": _gate, "torch": _torch, "leafm": _leafm,
-          "ring": _ring, "arch": _arch, "sealm": _sealm}
+          "ring": _ring, "arch": _arch, "sealm": _sealm, "sealp": _seal_plate}
 
 
 def logo_css():

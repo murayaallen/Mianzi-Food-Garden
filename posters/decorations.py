@@ -179,33 +179,34 @@ def lit_tree():
 
 
 # Not in git: the client's fairy-light image is a Freepik download (no redistribution), so its
-# source and cut-out stay on the machine that has them. lit_star() and lit_tree() are kept but
-# no longer built: both were removed from the posters at the client's request (15/12/2026).
+# source and cut-out stay on the machine that has them; without them the posters build unlit.
+# lit_star() and lit_tree() are kept but no longer built: both were removed from the posters
+# at the client's request (15/12/2026).
 LOCAL_ONLY = {"src/fairy-lights.png": "the client's christmas-fairy-light-garland-*.avif, converted to PNG"}
 USED = ("red-bauble.png", "silver-cluster.png", "fir-garland.png", "fir-corner.png", "fairy-lights.png")
 
 
-def require_local():
-    missing = [f"posters/deco/{k} ({v})" for k, v in LOCAL_ONLY.items() if not (OUT / k).exists()]
-    if missing and not (OUT / "fairy-lights.png").exists():
-        raise SystemExit("kept out of git, copy it onto this machine first: " + "; ".join(missing))
+def have_fairy_lights():
+    """The fairy lights are optional: posters build without them on a machine that lacks the
+    client's file, and pick them up again once it is copied across (see LOCAL_ONLY)."""
+    return (SRC / "fairy-lights.png").exists() or (OUT / "fairy-lights.png").exists()
 
 
 def build():
     OUT.mkdir(exist_ok=True)
-    return {
+    out = {
         "red-bauble.png": red_bauble(),
         "silver-cluster.png": silver_cluster(),
         "fir-garland.png": fir("fir-garland.png", (0, .02, 1.0, .24), "down", 2160),
         "fir-corner.png": fir("fir-corner.png", (.34, 0, 1.0, .82), "corner", 1300),
-        # with only the cut-out on this machine, keep it rather than fail
-        "fairy-lights.png": fairy_lights() if (SRC / "fairy-lights.png").exists() else Image.open(OUT / "fairy-lights.png").size,
     }
+    if (SRC / "fairy-lights.png").exists():
+        out["fairy-lights.png"] = fairy_lights()
+    return out
 
 
 def stale():
-    require_local()
-    outs = [OUT / n for n in USED]
+    outs = [OUT / n for n in USED if n != "fairy-lights.png" or have_fairy_lights()]
     newest = max(p.stat().st_mtime for p in list(SRC.glob("*.*")) + [Path(__file__)])
     return any(not p.exists() or p.stat().st_mtime < newest for p in outs)
 

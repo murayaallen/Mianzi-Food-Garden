@@ -88,6 +88,9 @@ Everything else in `site/` is generated — edit the generator, not the output.
 
 - **Poster type: Bold Script** (Great Vibes + Montserrat), chosen 15/12/2026 over Classic and
   Engraved. No lit tree, no glow dots, no fence on the posters.
+- **Posters (client, 15/12/2026):** brand lockup big and bold, the seal with a plate under the
+  bamboo (`brand.py` `sealp`, posters only; the site keeps the locked seal), a see-through
+  programme card, no small print. Keep every poster text at 18 px or more at 1080 wide.
 
 ## Layout lessons already paid for
 
